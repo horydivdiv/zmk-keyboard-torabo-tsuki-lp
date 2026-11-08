@@ -16,24 +16,3 @@
         power-gpios = <&gpio0 8 (GPIO_ACTIVE_HIGH | NRF_GPIO_DRIVE_H0H1)>;
     };
 };
-
-/ {
-    trackball_listener {
-        compatible = "zmk,input-listener";
-        device = <&pointing_device>;
- 
-        scroller {
-            layers = <1 2>;
-            input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_scaler 0 10000>;
-        };
-
-        compatible = "zmk,input-listener";
-        device = <&pointing_device>;
-
-        // ★追加: 通常時のカーソル感度を変更 (レイヤー0, 1, 2)
-        xy {
-            layers = <0 1 2>;
-            input-processors = <&zip_xy_scaler 1 100000>; // ここで1/3に減衰
-        };
-    };
-};
